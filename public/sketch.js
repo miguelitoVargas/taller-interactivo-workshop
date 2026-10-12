@@ -1,10 +1,10 @@
 let W = 0, H = 0
 const vidScale = 4
 let textVisible = false
-const SPD = 4, R = 18;
-const C1 = [29, 158, 117];
-const C2 = [216, 90, 48];
-
+const SPD = 4 //R = 50;
+const C1 = [65, 255, 0];
+const C2 = [255, 0, 94];
+let R = 0
 let pg, b1, b2, over = false;
 
 
@@ -57,9 +57,10 @@ function reset() {
 }
 
 async function setup() {
-  createCanvas(displayWidth, displayHeight);
+  createCanvas(1600, 900);
   W = width/vidScale
   H = height/vidScale
+  R = width * .033
   pixelDensity(1)
   colorMode(RGB)
   // capture
@@ -153,6 +154,8 @@ function drawHUD(c1, c2, total) {
   let bx = (width - barW) / 2, by = 50;
 
   noStroke();
+  fill('white')
+  rect(bx - 80, by - 10, barW + 160, barH + 20)
   fill(240, 238, 232, 200);
   rect(bx - 4, by - 4, barW + 8, barH + 8, 6);
 
@@ -169,10 +172,10 @@ function drawHUD(c1, c2, total) {
   textSize(fSize);
   textAlign(LEFT);
   fill(...C1);
-  text(Math.round(pct1 * 100) + '%', bx - fSize*2, by);
+  text(Math.round(pct1 * 100) + '%', bx - fSize*2, by + fSize/4);
   textAlign(RIGHT);
   fill(...C2);
-  text(Math.round(pct2 * 100) + '%', bx + barW + fSize*2, by);
+  text(Math.round(pct2 * 100) + '%', bx + barW + fSize*2, by + fSize/4);
 }
 
 
@@ -384,7 +387,7 @@ function draw() {
   let { c1, c2, total } = countPixels();
   let painted = (c1 + c2) / (width * height);
 
-  if (!over && painted > 0.03 && estado == 'jugando') {
+  if (!over && painted > 0.8 && estado == 'jugando') {
     over = true;
     estado = 'over'
     winner = c1 > c2 ? 1 : 2;
