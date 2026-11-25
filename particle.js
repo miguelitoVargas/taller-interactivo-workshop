@@ -137,6 +137,10 @@ class Particle {
 
     // this.lifetime -= 5
   }
+  updateLifeTime () {
+    this.lifetime -= 10
+
+  }
 
   show () {
     stroke(255, this.lifetime)

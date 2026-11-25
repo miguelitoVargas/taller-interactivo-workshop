@@ -1,5 +1,5 @@
 class NFruit {
-  constructor (images, vidScale) {
+  constructor (images, audioFile) {
     this.images = images
     this.fruits = []
     this.tracking = false
@@ -7,32 +7,38 @@ class NFruit {
     this.currY = 0
     this.prevX = 0
     this.prevY = 0
-    this.rGraphics = createGraphics(width, height)
-    this.vidScale = vidScale
+    this.rGraphics = createGraphics(width, height, P2D)
+    this.audioFile = audioFile
 
   }
 
   addFruit () {
     this.fruits.push(new Fruit(random(75, width-75), 75, 150, random(this.images)))
   }
+  reset () {
+    this.rGraphics.clear()
+    this.fruits = []
+  }
 
   render (pose) {
+    if (!pose) return
     const { right_wrist } = pose
 
-    if (right_wrist.confidence >= 0.4) {
+    if (keypointOk(right_wrist)) {
 
       // circle(right_wrist.x * this.vidScale, right_wrist.y * this.vidScale, 20)
-      this.currX = right_wrist.x * this.vidScale
-      this.currY = right_wrist.y * this.vidScale
+      this.currX = right_wrist.x * vidScale
+      this.currY = right_wrist.y * vidScale
 
       if (this.tracking) {
 
           for (const fruit of this.fruits) {
             let d = dist(this.currX, this.currY, fruit.pos.x, fruit.pos.y)
             let speed = dist(this.currX, this.currY, this.prevX, this.prevY)
-            this.rGraphics.stroke("cyan")
+            this.rGraphics.stroke("red")
             this.rGraphics.strokeWeight(10)
-            this.rGraphics.line(this.prevX, this.prevY, this.currX, this.currY)
+            // this.rGraphics.line(this.prevX, this.prevY, this.currX, this.currY)
+            this.rGraphics.bezier(this.prevX, this.prevY, this.prevX, this.prevY,this.currX, this.currY,this.currX, this.currY)
 
             if (speed > 30) {
               // rGraphics.stroke("red")
@@ -40,6 +46,8 @@ class NFruit {
               // rGraphics.line(prevX, prevY, currX, currY)
 
               if (d < fruit.size / 2 && !fruit.sliced) {
+
+                this.audioFile.play()
                 let sliceAngle = atan2(this.currY - this.prevY, this.currX - this.prevX)
                 fruit.split(sliceAngle)
                 this.rGraphics.clear()
@@ -67,6 +75,8 @@ class NFruit {
     for (const f of this.fruits) {
       f.update()
       f.show()
+      // console.log(width)
+
     }
     for (let i = 0; i < this.fruits.length; i++) {
       if (this.fruits[i].lifetime === 0) this.fruits[i] = null
@@ -87,10 +97,10 @@ class Fruit extends Particle {
     this.rightHalf = null
     this.leftPart = null
     this.rightPart = null
+
   }
 
   update() {
-    super.update()
 
     let grav = createVector(0, 0.1)
     this.applyForce(grav)
@@ -105,6 +115,7 @@ class Fruit extends Particle {
     } else if (this.sliced && (this.leftPart.pos.y > height + 150 && this.rightPart.pos.y > height + 150)) {
       this.lifetime = 0
     }
+    super.update()
 
   }
   show() {
