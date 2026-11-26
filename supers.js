@@ -186,7 +186,13 @@ class SuperPowers {
           if(this.cargaKameSound.isPlaying()) this.cargaKameSound.stop()
 
         }
-        this.lanzaKame && this.drawKameRay() && this.cargaKameSound.stop()
+
+        if (this.lanzaKame) {
+
+          if (this.cargaKameSound.isPlaying()) this.cargaKameSound.stop()
+          if (!this.lanzaKameSound.isPlaying()) this.lanzaKameSound.start()
+          this.drawKameRay()
+        }
 
         if (this.charge > 0.5) {
           const d = dist(this.mX, this.mY, this.pmX, this.pmY)
@@ -194,9 +200,6 @@ class SuperPowers {
 
             if (this.cargaKameSound.isPlaying()) this.cargaKameSound.stop()
 
-            if (this.lanzaKameSound.isPlaying()) this.lanzaKameSound.stop()
-
-            this.lanzaKameSound.play()
             this.lanzaKame = true
 
             let dx = this.mX - this.pmX

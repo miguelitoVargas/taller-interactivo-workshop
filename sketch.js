@@ -109,7 +109,7 @@ async function setup() {
   // audio
   cargaKameAudio = await loadSound('./assets/cargaKame.mp3')
   cargaKameAudio.loop(true)
-  lanzaKameAudio = await loadSound('./assets/lanzaKame.mp3')
+  lanzaKameAudio = await loadSound('./assets/lanzaKameShort.mp3')
 
   laserAudio = await loadSound('./assets/laser.mp3')
   laserAudio.loop(true)
